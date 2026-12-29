@@ -31,4 +31,13 @@ config CBFS_SIZE
 config ONBOARD_VGA_IS_PRIMARY
 	default y
 
+config NP350V5C_EXPERIMENTAL_ATPX
+	bool "Test ATPX on Sandy Bridge or Radeon HD 7670M"
+	depends on ONBOARD_VGA_IS_PRIMARY && MAINBOARD_USE_LIBGFXINIT
+	help
+	  Allow additional LA-8861P configurations to switch Radeon power
+	  at runtime. These combinations have not been tested on hardware.
+	  Linux may switch power automatically, including during resume.
+	  Leave this disabled unless testing with a recovery programmer.
+
 endif

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 
 #include <acpi/acpi.h>
+#include "dgpu.h"
 
 DefinitionBlock(
 	"dsdt.aml",
@@ -26,4 +27,7 @@ DefinitionBlock(
 	}
 
 	#include "acpi/mainboard.asl"
+#if DGPU_ATPX
+	#include "acpi/atpx.asl"
+#endif
 }
