@@ -27,7 +27,4 @@ config MAINBOARD_PART_NUMBER
 config CBFS_SIZE
 	default 0x480000
 
-config USBDEBUG_HCD_INDEX # FIXME: check this
-	int
-	default 2
 endif

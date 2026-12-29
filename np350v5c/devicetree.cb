@@ -25,23 +25,23 @@ chip northbridge/intel/sandybridge
 			register "spi_lvscc" = "0x2005"
 			register "spi_uvscc" = "0x2005"
 			register "usb_port_config" = "{
-				{1, 1, 0},
-				{1, 1, 0},
-				{1, 1, 1},
-				{1, 1, 1},
+				{1, 1, 0}, /* Left */
+				{1, 1, 0}, /* Left */
+				{1, 1, 1}, /* Right */
+				{1, 1, 1}, /* Right */
 				{0, 0, 2},
 				{0, 0, 2},
 				{0, 0, 3},
 				{0, 0, 3},
-				{1, 1, 4},
-				{1, 1, 4},
+				{1, 1, 4}, /* Card reader */
+				{1, 1, 4}, /* Bluetooth */
 				{0, 0, 5},
-				{1, 0, 5},
+				{1, 0, 5}, /* Camera */
 				{0, 0xf57, 6},
 				{0, 0xf57, 6},
 			}"
 			device ref xhci on
-				register "superspeed_capable_ports" = "0x0f"
+				register "superspeed_capable_ports" = "0x03"
 				register "xhci_switchable_ports" = "0x0f"
 			end
 			device ref ehci2 on end
