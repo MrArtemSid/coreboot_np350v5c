@@ -27,4 +27,8 @@ config MAINBOARD_PART_NUMBER
 config CBFS_SIZE
 	default 0x480000
 
+# All display outputs are wired to the Intel GPU, not the Radeon on PEG.
+config ONBOARD_VGA_IS_PRIMARY
+	default y
+
 endif
