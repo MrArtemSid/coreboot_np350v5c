@@ -2,11 +2,10 @@
 
 #include <acpi/acpi.h>
 #include <device/device.h>
-#include <drivers/intel/gma/int15.h>
 #include <ec/acpi/ec.h>
 #include <ec/compal/ene932/ec.h>
 
-static void mainboard_init(struct device *dev)
+static void mainboard_init(void *chip_info)
 {
 	if (acpi_is_wakeup_s3() || !kbc_cleanup_buffers())
 		return;
@@ -16,16 +15,6 @@ static void mainboard_init(struct device *dev)
 	ec_write(0xbb, 0x0f);
 }
 
-static void mainboard_enable(struct device *dev)
-{
-	dev->ops->init = mainboard_init;
-
-	/* FIXME: fix these values. */
-	install_intel_vga_int15_handler(GMA_INT15_ACTIVE_LFP_INT_LVDS,
-					GMA_INT15_PANEL_FIT_DEFAULT,
-					GMA_INT15_BOOT_DISPLAY_DEFAULT, 0);
-}
-
 struct chip_operations mainboard_ops = {
-	.enable_dev = mainboard_enable,
+	.init = mainboard_init,
 };

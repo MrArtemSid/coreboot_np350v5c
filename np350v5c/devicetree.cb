@@ -1,16 +1,4 @@
-chip northbridge/intel/sandybridge # FIXME: GPU registers may not always apply.
-	register "gfx" = "GMA_STATIC_DISPLAYS(1)"
-	register "gpu_cpu_backlight" = "0x00001312"
-	register "gpu_dp_b_hotplug" = "4"
-	register "gpu_dp_c_hotplug" = "0"
-	register "gpu_dp_d_hotplug" = "0"
-	register "gpu_panel_port_select" = "0"
-	register "gpu_panel_power_backlight_off_delay" = "2500"
-	register "gpu_panel_power_backlight_on_delay" = "2000"
-	register "gpu_panel_power_cycle_delay" = "5"
-	register "gpu_panel_power_down_delay" = "25"
-	register "gpu_panel_power_up_delay" = "250"
-	register "gpu_pch_backlight" = "0x13121312"
+chip northbridge/intel/sandybridge
 	register "spd_addresses" = "{0x50, 0x51, 0x52, 0x53}" # FIXME: Put proper SPD map here"
 	register "ec_present" = "true"
 	device domain 0x0 on
@@ -21,6 +9,16 @@ chip northbridge/intel/sandybridge # FIXME: GPU registers may not always apply.
 			subsystemid 0x144d 0xc0d8
 		end
 		device ref igd on
+			register "gfx" = "GMA_STATIC_DISPLAYS(1)"
+			register "gpu_dp_b_hotplug" = "4"
+			register "gpu_panel_port_select" = "PANEL_PORT_LVDS"
+			register "gpu_panel_power_up_delay" = "250"
+			register "gpu_panel_power_down_delay" = "25"
+			register "gpu_panel_power_cycle_delay" = "5"
+			register "gpu_panel_power_backlight_on_delay" = "2000"
+			register "gpu_panel_power_backlight_off_delay" = "2500"
+			register "gpu_cpu_backlight" = "0x00001312"
+			register "gpu_pch_backlight" = "0x13120000"
 			subsystemid 0x144d 0xc0d8
 		end
 		chip southbridge/intel/bd82x6x # Intel 7 Series Panther Point PCH
