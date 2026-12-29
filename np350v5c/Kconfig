@@ -19,12 +19,13 @@ config BOARD_SPECIFIC_OPTIONS
 	select USE_NATIVE_RAMINIT
 
 config MAINBOARD_DIR
-	string
 	default "samsung/np350v5c"
 
 config MAINBOARD_PART_NUMBER
-	string
 	default "NP350V5C"
+
+config CBFS_SIZE
+	default 0x480000
 
 config USBDEBUG_HCD_INDEX # FIXME: check this
 	int

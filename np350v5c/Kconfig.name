@@ -1,4 +1,4 @@
 ## SPDX-License-Identifier: GPL-2.0-only
 
 config BOARD_SAMSUNG_NP350V5C
-	bool "NP350V5C"
+	bool "NP350V5C (LA-8861P)"
