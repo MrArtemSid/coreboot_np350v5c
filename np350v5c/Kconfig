@@ -26,10 +26,6 @@ config MAINBOARD_PART_NUMBER
 	string
 	default "NP350V5C"
 
-config DRAM_RESET_GATE_GPIO # FIXME: check this
-	int
-	default 60
-
 config USBDEBUG_HCD_INDEX # FIXME: check this
 	int
 	default 2
