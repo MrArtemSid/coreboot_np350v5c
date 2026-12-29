@@ -22,6 +22,7 @@ chip northbridge/intel/sandybridge
 
 		chip southbridge/intel/bd82x6x
 			register "gpi7_routing" = "GPI_IS_SCI" # EC_SCI#
+			register "gpi15_routing" = "GPI_IS_SCI" # EC_LID_OUT#
 			register "spi_lvscc" = "0x2005"
 			register "spi_uvscc" = "0x2005"
 			register "usb_port_config" = "{

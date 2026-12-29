@@ -1,7 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 
-#define BRIGHTNESS_UP \_SB.PCI0.GFX0.INCB
-#define BRIGHTNESS_DOWN \_SB.PCI0.GFX0.DECB
 #include <acpi/acpi.h>
 
 DefinitionBlock(
@@ -10,7 +8,7 @@ DefinitionBlock(
 	ACPI_DSDT_REV_2,
 	OEM_ID,
 	ACPI_TABLE_CREATOR,
-	0x20141018
+	COREBOOT_OEM_REVISION
 )
 {
 	#include <acpi/dsdt_top.asl>
@@ -26,4 +24,6 @@ DefinitionBlock(
 		#include <drivers/intel/gma/acpi/default_brightness_levels.asl>
 		#include <southbridge/intel/bd82x6x/acpi/pch.asl>
 	}
+
+	#include "acpi/mainboard.asl"
 }

@@ -1,12 +1,21 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 
-Method(_WAK, 1)
+Method (_PTS, 1)
 {
-	/* FIXME: EC support  */
-	Return(Package() {0, 0})
+	If (Arg0 == 3) {
+		\_SB.PCI0.LPCB.EC0.S3ST = One
+	}
 }
 
-Method(_PTS,1)
+Method (_WAK, 1)
 {
-	/* FIXME: EC support  */
+	If (Arg0 == 3) {
+		\_SB.PCI0.LPCB.EC0.S3RM = One
+	}
+
+	\PWRS = \_SB.PCI0.LPCB.EC0.ADPT
+	Notify (\_SB.PCI0.LPCB.EC0.AC, 0x80)
+	Notify (\_SB.PCI0.LPCB.EC0.BATX, 0x80)
+	Notify (\_SB.LID0, 0x80)
+	Return (Package () { 0, 0 })
 }
