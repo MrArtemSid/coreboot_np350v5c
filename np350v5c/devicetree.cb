@@ -6,7 +6,7 @@ chip northbridge/intel/sandybridge
 
 	device domain 0 on
 		subsystemid 0x144d 0xc0d8 inherit
-		device ref peg10 on end
+		device ref peg10 on end # Radeon HD 7730M
 		device ref igd on
 			register "gfx" = "GMA_STATIC_DISPLAYS(1)"
 			register "gpu_dp_b_hotplug" = "4"

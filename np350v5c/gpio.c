@@ -20,7 +20,7 @@ static const struct pch_gpio_set1 pch_gpio_set1_mode = {
 	.gpio14 = GPIO_MODE_GPIO,
 	.gpio15 = GPIO_MODE_GPIO,	/* EC_LID_OUT# */
 	.gpio16 = GPIO_MODE_NATIVE,
-	.gpio17 = GPIO_MODE_GPIO,
+	.gpio17 = GPIO_MODE_GPIO,	/* VGA_PWRGD */
 	.gpio18 = GPIO_MODE_NATIVE,
 	.gpio19 = GPIO_MODE_NATIVE,
 	.gpio20 = GPIO_MODE_NATIVE,
@@ -103,11 +103,11 @@ static const struct pch_gpio_set2 pch_gpio_set2_mode = {
 	.gpio47 = GPIO_MODE_NATIVE,
 	.gpio48 = GPIO_MODE_GPIO,
 	.gpio49 = GPIO_MODE_GPIO,
-	.gpio50 = GPIO_MODE_GPIO,
+	.gpio50 = GPIO_MODE_GPIO,	/* PXS_RST# */
 	.gpio51 = GPIO_MODE_GPIO,
 	.gpio52 = GPIO_MODE_GPIO,
 	.gpio53 = GPIO_MODE_GPIO,
-	.gpio54 = GPIO_MODE_GPIO,
+	.gpio54 = GPIO_MODE_GPIO,	/* PXS_PWREN */
 	.gpio55 = GPIO_MODE_GPIO,
 	.gpio56 = GPIO_MODE_GPIO,
 	.gpio57 = GPIO_MODE_GPIO,
@@ -142,21 +142,23 @@ static const struct pch_gpio_set2 pch_gpio_set2_direction = {
 	.gpio61 = GPIO_DIR_OUTPUT,
 };
 
+#if ENV_BOOTBLOCK
 static const struct pch_gpio_set2 pch_gpio_set2_level = {
 	.gpio34 = GPIO_LEVEL_LOW,
 	.gpio35 = GPIO_LEVEL_HIGH,
 	.gpio37 = GPIO_LEVEL_LOW,
 	.gpio42 = GPIO_LEVEL_LOW,
 	.gpio49 = GPIO_LEVEL_LOW,
-	.gpio50 = GPIO_LEVEL_HIGH,
+	.gpio50 = GPIO_LEVEL_LOW,
 	.gpio51 = GPIO_LEVEL_HIGH,
 	.gpio52 = GPIO_LEVEL_HIGH,
 	.gpio53 = GPIO_LEVEL_HIGH,
-	.gpio54 = GPIO_LEVEL_HIGH,
+	.gpio54 = GPIO_LEVEL_LOW,
 	.gpio55 = GPIO_LEVEL_HIGH,
 	.gpio60 = GPIO_LEVEL_HIGH,
 	.gpio61 = GPIO_LEVEL_HIGH,
 };
+#endif
 
 static const struct pch_gpio_set2 pch_gpio_set2_reset = {
 };
@@ -165,7 +167,7 @@ static const struct pch_gpio_set3 pch_gpio_set3_mode = {
 	.gpio64 = GPIO_MODE_NATIVE,
 	.gpio65 = GPIO_MODE_NATIVE,
 	.gpio66 = GPIO_MODE_GPIO,
-	.gpio67 = GPIO_MODE_GPIO,
+	.gpio67 = GPIO_MODE_GPIO,	/* DGPU_PRSNT# */
 	.gpio68 = GPIO_MODE_GPIO,
 	.gpio69 = GPIO_MODE_GPIO,
 	.gpio70 = GPIO_MODE_NATIVE,
@@ -205,7 +207,10 @@ const struct pch_gpio_map mainboard_gpio_map = {
 	.set2 = {
 		.mode		= &pch_gpio_set2_mode,
 		.direction	= &pch_gpio_set2_direction,
+#if ENV_BOOTBLOCK
+		/* Do not pulse PXS_RST# when romstage repeats early_pch_init(). */
 		.level		= &pch_gpio_set2_level,
+#endif
 		.reset		= &pch_gpio_set2_reset,
 	},
 	.set3 = {
