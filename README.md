@@ -1,8 +1,17 @@
 # Samsung NP350V5C — coreboot 26.09
 
 Standalone board sources for the Compal LA-8861P (HM76, 4 + 2 MiB SPI).
-The [`np350v5c/`](np350v5c/) directory matches the [integrated port at `04900558b2`](https://github.com/MrArtemSid/coreboot/tree/04900558b2bd6804f63f241dcf8defb6acf0b072/src/mainboard/samsung/np350v5c) byte for byte.
+The [`np350v5c/`](np350v5c/) directory matches the [integrated port at `e73cfe088f`](https://github.com/MrArtemSid/coreboot/tree/e73cfe088fe6d6dca8192f093a462bd81fc1c1d8/src/mainboard/samsung/np350v5c) byte for byte.
 See the [board notes](Documentation/mainboard/samsung/np350v5c.md) for graphics, flash layout and hardware test coverage.
+
+## Experimental Galaxy Book compatibility
+
+The regular configuration seeds leave both features **off**. To test, add
+`CONFIG_NP350V5C_EC_PROFILE=y` to the selected `.config` before `make olddefconfig`.
+The separate `CONFIG_NP350V5C_BATTERY_LIMIT=y` option enables the 80/100% charge
+setting. Leave it off for the first boot. See the [board notes](Documentation/mainboard/samsung/np350v5c.md#experimental-linux-profiles-and-battery-limit)
+for limitations. Only the guest driver and simulated EC have been tested.
+The optional [Fn+F11 helper](hotkey/README.md) is not installed by building coreboot.
 
 ## Build
 
@@ -21,7 +30,7 @@ make crossgcc-i386 BUILD_LANGUAGES=c,ada CPUS=$(nproc)
 mkdir -p inputs
 ```
 
-Alternatively, use the [complete coreboot tree](https://github.com/MrArtemSid/coreboot/tree/04900558b2bd6804f63f241dcf8defb6acf0b072) and skip copying `np350v5c/`. The `configs/` files here are coreboot configuration seeds, not flash images.
+Alternatively, use the [complete coreboot tree](https://github.com/MrArtemSid/coreboot/tree/e73cfe088fe6d6dca8192f093a462bd81fc1c1d8) and skip copying `np350v5c/`. The `configs/` files here are coreboot configuration seeds, not flash images.
 
 Place the following files in `inputs/` under the coreboot root:
 
