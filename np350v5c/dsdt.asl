@@ -30,4 +30,8 @@ DefinitionBlock(
 #if DGPU_ATPX
 	#include "acpi/atpx.asl"
 #endif
+#if CONFIG(NP350V5C_EC_PROFILE)
+	#include "acpi/profile.asl"
+	#include "acpi/galaxy.asl"
+#endif
 }

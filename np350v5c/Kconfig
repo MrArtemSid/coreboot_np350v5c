@@ -33,6 +33,16 @@ config CBFS_SIZE
 config ONBOARD_VGA_IS_PRIMARY
 	default y
 
+config NP350V5C_EC_PROFILE
+	bool "Experimental Samsung Galaxy Book ACPI profile compatibility"
+	depends on ONBOARD_VGA_IS_PRIMARY && MAINBOARD_USE_LIBGFXINIT
+	help
+	  Expose only balanced and quiet to the Linux samsung-galaxybook
+	  driver on P06AAL/P10AAL EC firmware. The driver requests balanced
+	  during probe. No direct fan duty or thermal limit overrides.
+	  This is not a full Galaxy Book interface. Leave disabled unless
+	  testing on the target board with an independent recovery method.
+
 config NP350V5C_EXPERIMENTAL_ATPX
 	bool "Test ATPX on Sandy Bridge or Radeon HD 7670M"
 	depends on ONBOARD_VGA_IS_PRIMARY && MAINBOARD_USE_LIBGFXINIT

@@ -53,6 +53,10 @@ Scope (\_SB.PCI0.PEGP.DEV0)
 		PELO, 8,
 		PECD, 8
 	}
+#if CONFIG(NP350V5C_EC_PROFILE)
+	/* Protect the entire index/data sequence, not just individual bytes. */
+	Mutex (ECLK, 0)
+#endif
 
 	External (\_SB.PCI0.PEGP.DEV0.PXOK, IntObj)
 #if CONFIG(NP350V5C_EXPERIMENTAL_ATPX)
@@ -70,6 +74,11 @@ Scope (\_SB.PCI0.PEGP.DEV0)
 		If (!CondRefOf (PXOK)) {
 			Return (0xff)
 		}
+#if CONFIG(NP350V5C_EC_PROFILE)
+		If (Acquire (ECLK, 100)) {
+			Return (0xff)
+		}
+#endif
 		PEHI = 0xf7
 		PELO = 0x8f
 		Local0 = PECD
@@ -79,6 +88,9 @@ Scope (\_SB.PCI0.PEGP.DEV0)
 		}
 		PEHI = 0xf4
 		PELO = 0x23
+#if CONFIG(NP350V5C_EC_PROFILE)
+		Release (ECLK)
+#endif
 		Return (Local0)
 	}
 
