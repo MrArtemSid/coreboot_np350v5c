@@ -1,10 +1,12 @@
 # Samsung NP350V5C — coreboot 26.09
 
 Standalone board sources for the Compal LA-8861P (HM76, 4 + 2 MiB SPI).
-The [`np350v5c/`](np350v5c/) directory matches the [integrated port at `ebb3aedd9f`](https://github.com/MrArtemSid/coreboot/tree/ebb3aedd9fda9c8e75bfeea77657cd863bde5eb6/src/mainboard/samsung/np350v5c) byte for byte.
+The [`np350v5c/`](np350v5c/) directory matches the [integrated port at `04900558b2`](https://github.com/MrArtemSid/coreboot/tree/04900558b2bd6804f63f241dcf8defb6acf0b072/src/mainboard/samsung/np350v5c) byte for byte.
 See the [board notes](Documentation/mainboard/samsung/np350v5c.md) for graphics, flash layout and hardware test coverage.
 
 ## Build
+
+Both configurations enable the LPC TPM 1.2 driver by default. The chip is optional on the LA-8861P. Hardware detection has not been verified on a populated board.
 
 From the root of this checkout, install the board in a **fresh** coreboot tree at the revision used as the port's base:
 
@@ -19,7 +21,7 @@ make crossgcc-i386 BUILD_LANGUAGES=c,ada CPUS=$(nproc)
 mkdir -p inputs
 ```
 
-Alternatively, use the [complete coreboot tree](https://github.com/MrArtemSid/coreboot/tree/ebb3aedd9fda9c8e75bfeea77657cd863bde5eb6) and skip copying `np350v5c/`. The `configs/` files here are coreboot configuration seeds, not flash images.
+Alternatively, use the [complete coreboot tree](https://github.com/MrArtemSid/coreboot/tree/04900558b2bd6804f63f241dcf8defb6acf0b072) and skip copying `np350v5c/`. The `configs/` files here are coreboot configuration seeds, not flash images.
 
 Place the following files in `inputs/` under the coreboot root:
 
