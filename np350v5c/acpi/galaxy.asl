@@ -39,6 +39,30 @@ Scope (\_SB)
 				PMEN = One
 				Return (Buffer (0x15) { 0x43, 0x58, 0x7a, 0, 0xaa, 0xdd, 0xcc })
 			}
+#if CONFIG(NP350V5C_BATTERY_LIMIT)
+			/* Galaxy Book power command E9: GET 91, SET 90.
+			 * Linux maps 100% (no cap) to zero. Reject all other levels.
+			 */
+			If (!PMEN || (Mid (Arg0, 0, 7) != Buffer () {
+				0x43, 0x58, 0x7a, 0, 0, 0x82, 0xe9 })) { Return (Local0) }
+			If (Mid (Arg0, 9, 12) != Buffer (12) {}) { Return (Local0) }
+			Local1 = DerefOf (Arg0 [7])
+			Local2 = DerefOf (Arg0 [8])
+			Local3 = Arg0
+			Local3 [4] = 0xaa
+			If ((Local1 == 0x91) && !Local2) {
+				Local4 = \_SB.PCI0.PEGP.DEV0.BCTL (2)
+				If (Local4 > One) { Return (Local0) }
+				Local3 [7] = Local4 * 80
+				Return (Local3)
+			}
+			If ((Local1 == 0x90) && ((Local2 == Zero) || (Local2 == 80))) {
+				Local4 = (Local2 == 80) & One
+				If (\_SB.PCI0.PEGP.DEV0.BCTL (Local4) == Local4) {
+					Return (Local3)
+				}
+			}
+#endif
 			Return (Local0)
 		}
 

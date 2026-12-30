@@ -11,17 +11,9 @@ Scope (\_SB.PCI0.LPCB)
 
 Scope (\_SB.PCI0.PEGP.DEV0)
 {
-	/* 0/1: request Normal/Silent. 2: read the acknowledged profile. */
-	Method (FCTL, 1, Serialized)
+	/* Caller holds ECLK and restores the idle index, even on failure. */
+	Method (EVOK, 0, Serialized)
 	{
-		If (ObjectType (Arg0) != 1) { Return (0xff) }
-		If (Arg0 > 2) { Return (0xff) }
-		If ((\_SB.PCI0.LPCB.FPCH != 0x1e598086) ||
-		    (\_SB.PCI0.LPCB.FDEC != 0x0004fd61)) {
-			Return (0xff)
-		}
-		If (Acquire (ECLK, 100)) { Return (0xff) }
-		Local0 = 0xff
 		/* P06AAL and P10AAL store their version digits as numbers. */
 		PEHI = 0xfa
 		PELO = 0x97
@@ -36,9 +28,23 @@ Scope (\_SB.PCI0.PEGP.DEV0)
 		Local3 = (Local3 << 8) | PECD
 		PELO = 0x9c
 		Local3 = (Local3 << 8) | PECD
-		If ((Local1 == 0x50) && ((Local2 == 6) || (Local2 == 0x0100)) &&
-		    (Local3 == 0x41414c)) {
-			/* FA80 overrides this policy. Never overwrite another mode. */
+		Return ((Local1 == 0x50) && ((Local2 == 6) || (Local2 == 0x0100)) &&
+			(Local3 == 0x41414c))
+	}
+
+	/* 0/1: request Normal/Silent. 2: read the acknowledged profile. */
+	Method (FCTL, 1, Serialized)
+	{
+		If (ObjectType (Arg0) != 1) { Return (0xff) }
+		If (Arg0 > 2) { Return (0xff) }
+		If ((\_SB.PCI0.LPCB.FPCH != 0x1e598086) ||
+		    (\_SB.PCI0.LPCB.FDEC != 0x0004fd61)) {
+			Return (0xff)
+		}
+		If (Acquire (ECLK, 100)) { Return (0xff) }
+		Local0 = 0xff
+		If (EVOK ()) {
+			/* Avoid transitions involving the secondary FA80 request. */
 			PELO = 0x80
 			Local1 = PECD
 			PELO = 0x91
@@ -75,4 +81,46 @@ Scope (\_SB.PCI0.PEGP.DEV0)
 		Release (ECLK)
 		Return (Local0)
 	}
+
+#if CONFIG(NP350V5C_BATTERY_LIMIT)
+	/* OEM SABI 65/66: FAB0 bit 5, not a byte-sized percentage.
+	 * 0/1: disable/enable the 80% limit; 2: read the current flag.
+	 */
+	Method (BCTL, 1, Serialized)
+	{
+		If (ObjectType (Arg0) != 1) { Return (0xff) }
+		If (Arg0 > 2) { Return (0xff) }
+		If ((\_SB.PCI0.LPCB.FPCH != 0x1e598086) ||
+		    (\_SB.PCI0.LPCB.FDEC != 0x0004fd61)) {
+			Return (0xff)
+		}
+		If (Acquire (ECLK, 100)) { Return (0xff) }
+		Local0 = 0xff
+		If (EVOK ()) {
+			PEHI = 0xf6
+			PELO = 0xc1
+			If ((PECD & 5) == One) {
+				PEHI = 0xfa
+				PELO = 0xb0
+				Local1 = PECD
+				If ((Local1 != 0xff) && (PECD == Local1)) {
+					If (Arg0 == 2) {
+						Local0 = (Local1 >> 5) & One
+					} Else {
+						/* EC can change adjacent bits outside ECLK. */
+						Local3 = (Local1 & 0xdf) | (Arg0 << 5)
+						If ((Local3 != 0xff) && (PECD == Local1)) {
+							If (Local1 != Local3) { PECD = Local3 }
+							If (PECD == Local3) { Local0 = Arg0 }
+						}
+					}
+				}
+			}
+		}
+		PEHI = 0xf4
+		PELO = 0x23
+		Release (ECLK)
+		Return (Local0)
+	}
+#endif
 }
